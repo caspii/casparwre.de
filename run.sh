@@ -83,7 +83,13 @@ free_port "$PORT" "server"
 # still rebuilds _site on every save, but the open page keeps showing the old
 # HTML until you reload by hand -- which looks exactly like "nothing reloads".
 # Turn it off with LIVERELOAD=0 ./run.sh
+#
+# `--drafts` also builds the posts in _drafts/, dated today. They only show up
+# locally -- GitHub Pages never builds drafts. Turn it off with DRAFTS=0 ./run.sh
 SERVE_ARGS=(--port "$PORT")
+if [ "${DRAFTS:-1}" != "0" ]; then
+  SERVE_ARGS+=(--drafts)
+fi
 if [ "${LIVERELOAD:-1}" != "0" ]; then
   SERVE_ARGS+=(--livereload --livereload-port "$LR_PORT")
 fi
