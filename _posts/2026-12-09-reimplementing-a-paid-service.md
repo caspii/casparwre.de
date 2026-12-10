@@ -22,7 +22,7 @@ Here's the timeline of how I ended up paying and then cancelling a 180 USD servi
 
 **2026: it broke.** The bill grew with traffic. In January the API got slow, our servers waited politely for every picture, and the whole site went down. A nice-to-have preview image had become a single point of failure.
 
-**December 2026: we rebuilt it.** A colleague, working with Claude Code, moved it to Cloudflare's Browser Run, a headless browser billed by the hour. (Cloudflare is not paying me for this. I wish.)
+**December 2026: we rebuilt it.** [A colleague](https://daniil.de), working with Claude Code, moved it to Cloudflare's Browser Run, a headless browser billed by the hour. (Cloudflare is not paying me for this. I wish.)
 
 In the first week of December we took **15,280 pictures** with **4.4 hours** of browser time. Our plan includes 10 hours a month, and each extra hour costs 9 cents. So December costs about **90 cents**. Ten times the traffic would cost about 17 USD.
 
