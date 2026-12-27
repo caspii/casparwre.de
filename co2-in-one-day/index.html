@@ -1,0 +1,581 @@
+---
+layout: null
+title: "One day of CO₂"
+description: An animation of one average day of carbon dioxide. People add 117 million tonnes to the air. The ocean and plants take up 68. 44 million tonnes stay.
+lastmod: 2026-12-27
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One day of CO₂: what goes into the air and what stays</title>
+<meta name="description" content="An animation of one average day of carbon dioxide. People add 117 million tonnes to the air. The ocean and plants take up 68. 44 million tonnes stay.">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="One day of CO₂">
+<meta property="og:description" content="Each day, 117 million tonnes of CO₂ enter the air. 44 million tonnes stay.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/co2-in-one-day/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --u: min(1vw, 1.7778vh);
+    --ink: #1c2530;
+    --ink-soft: #46525f;
+    --sky-top: #bcd4e5;
+    --sky-low: #f2e7d6;
+    --paper: #fbf8f2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(var(--sky-top) 0%, var(--sky-low) 72%);
+    background-attachment: fixed;
+    font-variant-numeric: tabular-nums;
+    display: grid; place-items: center;
+    overflow-x: hidden;
+  }
+  #sky { position: fixed; inset: 0; pointer-events: none; }
+  #page { position: relative; width: calc(var(--u) * 100); height: calc(var(--u) * 56.25); }
+  #stage { position: absolute; inset: 0; }
+  @media (max-aspect-ratio: 1/1) {
+    :root { --u: 1vw; }
+    #page { width: 100vw; height: auto; }
+    #page .top { position: static; padding: 0 16px; gap: 12px; }
+    #stage { position: relative; inset: auto; width: 100vw; height: 75vw; margin-top: -8vw; }
+    #page .credit { position: static; transform: none; padding: 8px 16px 16px; }
+  }
+  canvas { position: absolute; top: 0; left: calc((var(--u) * 100 - 100vw) / 2); width: 100vw; height: 100%; display: block; }
+
+  .top {
+    position: absolute; left: 0; right: 0; top: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: calc(var(--u) * 3);
+    padding: calc(var(--u) * 2.2) calc(var(--u) * 2.6) 0;
+  }
+  h1 {
+    margin: 0;
+    font-size: max(15px, calc(var(--u) * 3.05));
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    max-width: 21em;
+    text-wrap: balance;
+  }
+  .meta {
+    display: flex; align-items: center; flex-wrap: nowrap; white-space: nowrap;
+    gap: calc(var(--u) * 1.2);
+    margin-top: calc(var(--u) * 1.1);
+    font-size: max(10px, calc(var(--u) * 1.5));
+    color: var(--ink-soft);
+  }
+  .key { display: inline-flex; align-items: center; gap: 0.45em; }
+  .key i {
+    width: 0.55em; height: 0.55em; border-radius: 50%;
+    background: #3a302b; display: inline-block;
+  }
+  button {
+    font: inherit; color: var(--ink);
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(28,37,48,0.28);
+    border-radius: 999px;
+    padding: 0.28em 0.9em;
+    cursor: pointer;
+  }
+  button:hover { background: rgba(255,255,255,0.85); }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .air { text-align: right; flex: none; }
+  .air .lbl { font-size: max(10px, calc(var(--u) * 1.5)); color: var(--ink-soft); }
+  .air .num {
+    font-size: max(18px, calc(var(--u) * 4.4));
+    font-weight: 700; line-height: 1.05; letter-spacing: -0.02em;
+  }
+  .air .num small { font-size: 0.42em; font-weight: 500; letter-spacing: 0; }
+  .air .rate { font-size: max(10px, calc(var(--u) * 1.5)); font-weight: 500; }
+
+  .lab { position: absolute; }
+  .lab .lbl { font-size: max(10px, calc(var(--u) * 1.55)); color: var(--ink-soft); }
+  .lab .num {
+    font-size: max(18px, calc(var(--u) * 4));
+    font-weight: 700; line-height: 1.05; letter-spacing: -0.02em;
+  }
+  .lab .unit { font-size: max(10px, calc(var(--u) * 1.55)); font-weight: 500; }
+  .lab .sub { font-size: max(9px, calc(var(--u) * 1.3)); color: var(--ink-soft); margin-top: 0.5em; }
+  #tapLab { left: calc(var(--u) * 2.6); top: 39%; width: 25%; }
+  #airLab { left: 70.5%; right: calc(var(--u) * 2.6); top: 39%; }
+  #oceanLab { left: 31.5%; top: 78%; width: 18%; }
+  #landLab { right: 31.5%; top: 78%; width: 18%; text-align: right; }
+
+  .lab .num { transform-origin: left center; }
+  #landLab .num { transform-origin: right center; }
+  @keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(1.14); } 100% { transform: scale(1); } }
+  #page.done .lab .num { animation: pop 0.7s ease-out; }
+  @media (prefers-reduced-motion: reduce) { #page.done .lab .num { animation: none; } }
+  .dayBar {
+    width: calc(var(--u) * 20); height: max(3px, calc(var(--u) * 0.4));
+    margin: calc(var(--u) * 0.8) 0 0 auto; border-radius: 99px;
+    background: rgba(28,37,48,0.16); overflow: hidden;
+  }
+  .dayBar i { display: block; height: 100%; background: var(--ink); transform-origin: left center; transform: scaleX(0); }
+
+  .credit {
+    position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--u) * 1.4); z-index: 2;
+    font-size: max(10px, calc(var(--u) * 1.2)); color: var(--ink-soft); margin: 0;
+  }
+  a { color: inherit; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  dialog {
+    font: inherit; color: var(--ink); background: var(--paper);
+    border: 0; border-radius: 10px;
+    width: min(92vw, 640px); max-height: 90vh;
+    padding: 22px 24px;
+    box-shadow: 0 18px 60px rgba(20,30,40,0.35);
+    font-size: 14px; line-height: 1.5;
+  }
+  dialog::backdrop { background: rgba(28,37,48,0.45); }
+  dialog h2 { margin: 0 0 10px; font-size: 20px; letter-spacing: -0.01em; }
+  dialog table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; }
+  dialog th, dialog td { text-align: right; padding: 5px 0 5px 12px; border-bottom: 1px solid rgba(28,37,48,0.14); }
+  dialog th:first-child, dialog td:first-child { text-align: left; padding-left: 0; }
+  dialog th { font-weight: 500; color: var(--ink-soft); font-size: 12.5px; }
+  dialog ul { margin: 0 0 14px; padding-left: 18px; }
+  dialog li { margin-bottom: 5px; }
+  dialog .src { color: var(--ink-soft); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main id="page">
+  <div class="top">
+    <div>
+      <h1>Each day, 117 million tonnes of CO₂ enter the air. 44 million tonnes stay.</h1>
+      <div class="meta">
+        <button id="again" type="button">Restart</button>
+        <button id="pause" type="button">Pause</button>
+        <button id="about" type="button">Sources and notes</button>
+      </div>
+    </div>
+    <div class="air">
+            <div class="num" id="clock">00:00</div>
+      <div class="rate" id="clockNote">1 second = 1 hour</div>
+      <div class="dayBar" aria-hidden="true"><i id="dayFill"></i></div>
+    </div>
+  </div>
+
+  <div id="stage">
+  <canvas id="c" role="img" aria-label="One day of CO2, in million tonnes. People add 117 through a wide tap into a tub, which is the air. Narrow pipes drain 32 into the ocean and 36 into plants and soil. 44 stay in the tub."></canvas>
+  <div class="lab" id="tapLab">
+    <div class="lbl">Added by people</div>
+    <div class="num" id="nIn">0</div>
+    <div class="unit">million tonnes</div>
+  </div>
+
+  <div class="lab" id="airLab">
+    <div class="lbl">Stays in the air</div>
+    <div class="num" id="nAir">0</div>
+    <div class="unit">million tonnes</div>
+    <div class="sub">The other 5 are not yet traced.</div>
+  </div>
+
+  <div class="lab" id="oceanLab">
+    <div class="lbl">Into the ocean</div>
+    <div class="num" id="nOcean">0</div>
+    <div class="unit">million tonnes</div>
+  </div>
+  <div class="lab" id="landLab">
+    <div class="lbl">Into plants and soil</div>
+    <div class="num" id="nLand">0</div>
+    <div class="unit">million tonnes</div>
+  </div>
+  </div>
+
+  <p class="credit">By <a href="/">Caspar von Wrede</a></p>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <h2 id="dlgTitle">Sources and notes</h2>
+  <table>
+    <thead><tr><th>Flow of CO₂ in 2025</th><th>Billion tonnes per year</th><th>Million tonnes per day</th></tr></thead>
+    <tbody>
+      <tr><td>Added by people (fossil fuels, land clearing)</td><td>42.8</td><td>117</td></tr>
+      <tr><td>Taken in by the ocean</td><td>11.7</td><td>32</td></tr>
+      <tr><td>Taken in by plants and soil</td><td>13.2</td><td>36</td></tr>
+      <tr><td>Stays in the air (measured)</td><td>16.1</td><td>44</td></tr>
+      <tr><td>Not yet traced</td><td>1.8</td><td>5</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>This is an average day in 2025. Real days vary.</li>
+    <li>The same area of water is the same amount of CO₂. The width of each stream matches its flow.</li>
+    <li>The tub starts empty to show one day. The air already holds about 3,300 billion tonnes of CO₂.</li>
+    <li>The measured flows do not add up exactly. About 5 million tonnes a day are not traced.</li>
+    <li>2025 was a mild year. In 2024, almost twice as much CO₂ stayed in the air.</li>
+    <li>The ocean and plant figures are estimates, within about a quarter either way.</li>
+    <li>Machines remove about a millionth of what fossil fuels add (<a href="https://globalcarbonbudget.org/the-global-carbon-budget-faqs-2025/" rel="noopener">Global Carbon Project</a>). That is roughly 100 tonnes a day, too little to draw.</li>
+  </ul>
+  <p class="src">Source: <a href="https://essd.copernicus.org/preprints/essd-2026-895/" rel="noopener">Global Carbon Budget 2026</a>, Earth System Science Data preprint (under review), values for 2025. Converted from tonnes of carbon with a factor of 3.664, and a year of 365 days.</p>
+  <button id="close" type="button">Close</button>
+</dialog>
+
+<script>
+(() => {
+  // Million tonnes of CO2 per average day, Global Carbon Budget 2026 (2025 values).
+  const DAY = { added: 117.3, ocean: 32.1, land: 36.1, air: 44.2 };
+  const DAY_SECONDS = 24, HOLD_SECONDS = 7, EMPTY_SECONDS = 1.4;
+  const G = 2.6;              // fall of a stream, in screen heights per second squared
+  const N = 56;               // wave columns per vessel
+
+  // Geometry, as fractions of width (x) and height (y).
+  const TAP_X = 0.385, TAP_Y = 0.345, TAP_W = 0.05;
+  const PIPE_Y = 0.686, PIPE_END = 0.716;
+  const DRAIN_OPEN = 0.5, PIPE_TRAVEL = 0.5;   // seconds
+  const TUB = { xl: 0.33, xr: 0.67, yt: 0.36, yb: 0.64, amount: DAY.air,
+                top: '#5aaad0', deep: '#3a86ad', inX: TAP_X, inW: TAP_W, inY: TAP_Y + 0.008, start: 0, stop: DAY_SECONDS, kick: 0.05, drops: 70 };
+  const TANKS = [
+    { xl: 0.03, xr: 0.29, yt: 0.745, yb: 0.955, amount: DAY.ocean, top: '#25688a', deep: '#174a63', drainX: 0.37, inX: 0.16 },
+    { xl: 0.71, xr: 0.97, yt: 0.745, yb: 0.955, amount: DAY.land,  top: '#347050', deep: '#234d37', drainX: 0.63, inX: 0.84 }
+  ];
+  for (const t of TANKS) {
+    t.inW = TAP_W * t.amount / DAY.added; t.inY = PIPE_END; t.start = DRAIN_OPEN + PIPE_TRAVEL; t.stop = DAY_SECONDS + PIPE_TRAVEL; t.kick = 0.028; t.drops = 26;
+  }
+  const VESSELS = [TUB, ...TANKS];
+  // One scale for all three vessels: area per million tonnes.
+  const K = 0.18 * (TUB.xr - TUB.xl) / DAY.air;
+  for (const v of VESSELS) { v.h = new Float32Array(N); v.vel = new Float32Array(N); }
+  const INK = '#1c2530', WATER = '#4a9cc4', GLASS = '#eef3f4';
+
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, OX = 0;   // OX: how far the canvas reaches past the stage on each side
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.parentElement.clientWidth; H = cv.clientHeight;
+    OX = Math.max(0, (cv.clientWidth - W) / 2);
+    cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, OX * dpr, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  let simT = 0, dayT = 0, flowT = 0, lastSky = '';
+  const skyEl = document.getElementById('sky');
+  const bubbles = [], drops = [];
+
+  const dayFrac = () => Math.min(1, dayT / DAY_SECONDS);
+  function fillFrac() {
+    const over = dayT - DAY_SECONDS - HOLD_SECONDS;
+    if (over <= 0) return dayFrac();
+    const k = Math.min(1, over / EMPTY_SECONDS);
+    return 1 - k * k * (3 - 2 * k);
+  }
+  const baseY = v => v.yb - v.amount * fillFrac() * K / (v.xr - v.xl);
+  // Where a stream is right now: its top (tail) and bottom (head), and whether it hits the water.
+  function streamState(v) {
+    const since = dayT - v.start;
+    if (since <= 0) return null;
+    const surf = baseY(v);
+    const head = v.inY + 0.5 * G * since * since;
+    const off = dayT - v.stop;
+    const tail = off > 0 ? v.inY + 0.5 * G * off * off : v.inY;
+    if (tail >= surf) return null;
+    return { y0: tail, y1: Math.min(head, surf + 0.012), hit: head >= surf, surf };
+  }
+
+  function substep(dt) {
+    simT += dt; dayT += dt;
+    if (dayT < DAY_SECONDS) flowT += dt;
+    if (dayT > DAY_SECONDS + HOLD_SECONDS + EMPTY_SECONDS) { dayT = 0; drops.length = 0; bubbles.length = 0; }
+    for (const v of VESSELS) {
+      const st = streamState(v), h = v.h, vel = v.vel;
+      if (st && st.hit) {
+        const c = Math.round((v.inX - v.xl) / (v.xr - v.xl) * (N - 1));
+        const half = Math.max(1, Math.round(v.inW / (v.xr - v.xl) * (N - 1) / 2));
+        for (let i = Math.max(1, c - half); i <= Math.min(N - 2, c + half); i++) vel[i] += (Math.random() - 0.5) * v.kick * 60 * dt * 6;
+        if (Math.random() < v.drops * dt) {
+          const side = Math.random() < 0.5 ? -1 : 1;
+          drops.push({ v, x: v.inX + side * v.inW * (0.3 + Math.random() * 0.5), y: st.surf,
+                       vx: side * (0.01 + Math.random() * 0.035), vy: -(0.12 + Math.random() * 0.26) * (v === TUB ? 1 : 0.7),
+                       r: 0.7 + Math.random() * 1.1 });
+        }
+        if (v === TUB && Math.random() < 50 * dt) {
+          bubbles.push({ x: TAP_X + (Math.random() - 0.5) * TAP_W * 1.1, d: 0, v: 0.1 + Math.random() * 0.12,
+                         t: 0, life: 0.5 + Math.random() * 0.6, r: 0.6 + Math.random() });
+        }
+      }
+      for (let i = 0; i < N; i++) {
+        const l = h[Math.max(0, i - 1)], r = h[Math.min(N - 1, i + 1)];
+        vel[i] += (-34 * h[i] - 2.6 * vel[i] + 900 * (l + r - 2 * h[i])) * dt;
+      }
+      for (let i = 0; i < N; i++) h[i] = Math.max(-0.012, Math.min(0.012, h[i] + vel[i] * dt));
+    }
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const d = drops[i];
+      d.vy += 1.5 * dt; d.x += d.vx * dt; d.y += d.vy * dt;
+      if ((d.vy > 0 && d.y > baseY(d.v)) || d.x < d.v.xl + 0.006 || d.x > d.v.xr - 0.006) drops.splice(i, 1);
+    }
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+      const b = bubbles[i];
+      b.t += dt; b.v -= dt * 0.35; b.d = Math.max(0, b.d + b.v * dt);
+      if (b.t > b.life) bubbles.splice(i, 1);
+    }
+  }
+  function step(dt) { for (let left = dt; left > 1e-6; left -= 1 / 120) substep(Math.min(left, 1 / 120)); }
+
+  function vessel(v, close) {
+    const r = 0.012 * W;
+    ctx.beginPath();
+    ctx.moveTo(v.xl * W, v.yt * H);
+    ctx.lineTo(v.xl * W, v.yb * H - r);
+    ctx.arcTo(v.xl * W, v.yb * H, v.xl * W + r, v.yb * H, r);
+    ctx.lineTo(v.xr * W - r, v.yb * H);
+    ctx.arcTo(v.xr * W, v.yb * H, v.xr * W, v.yb * H - r, r);
+    ctx.lineTo(v.xr * W, v.yt * H);
+    if (close) ctx.closePath();
+  }
+
+  // A pipe seen in section: wall, hollow inside, and the water in it.
+  // pts are pixel points joined by right-angle bends. o shifts the line sideways.
+  function pipePath(pts, r, o) {
+    const n = pts.length, d = [], q = [];
+    for (let i = 0; i < n - 1; i++) {
+      const dx = pts[i + 1][0] - pts[i][0], dy = pts[i + 1][1] - pts[i][1], L = Math.hypot(dx, dy);
+      d.push([dx / L, dy / L]);
+    }
+    for (let i = 0; i < n; i++) {
+      const a = d[Math.max(0, i - 1)], b = d[Math.min(n - 2, i)];
+      const k = i > 0 && i < n - 1 ? 1 : 0.5;
+      q.push([pts[i][0] + o * k * (-a[1] - b[1]), pts[i][1] + o * k * (a[0] + b[0])]);
+    }
+    ctx.beginPath();
+    ctx.moveTo(q[0][0], q[0][1]);
+    for (let i = 1; i < n - 1; i++) {
+      const turn = d[i - 1][0] * d[i][1] - d[i - 1][1] * d[i][0];
+      const rr = r - o * turn;
+      if (rr > 0.5) ctx.arcTo(q[i][0], q[i][1], q[i + 1][0], q[i + 1][1], rr);
+      else ctx.lineTo(q[i][0], q[i][1]);
+    }
+    ctx.lineTo(q[n - 1][0], q[n - 1][1]);
+  }
+  function pipeLength(pts) {
+    let L = 0;
+    for (let i = 0; i < pts.length - 1; i++) L += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+    return L;
+  }
+  // from and to are distances along the pipe that hold water. moving turns the flow marks on.
+  function drawPipe(pts, r, inner, wall, from, to, moving) {
+    const L = pipeLength(pts);
+    ctx.lineCap = 'butt'; ctx.lineJoin = 'round'; ctx.setLineDash([]);
+    pipePath(pts, r, 0);
+    ctx.strokeStyle = INK; ctx.lineWidth = inner + wall * 2; ctx.stroke();
+    ctx.strokeStyle = GLASS; ctx.lineWidth = inner; ctx.stroke();
+    from = Math.max(0, from); to = Math.min(L, to);
+    if (to <= from) return;
+    ctx.setLineDash([to - from, L * 3]); ctx.lineDashOffset = -from;
+    ctx.strokeStyle = WATER; ctx.stroke();
+    if (from <= 0 && to >= L) {
+      const lanes = Math.max(1, Math.round(inner / 9));
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = Math.max(1, W / 900); ctx.lineCap = 'round';
+      const dash = 0.035 * H, gap = 0.06 * H;
+      ctx.setLineDash([dash, gap]);
+      for (let k = 0; k < lanes; k++) {
+        pipePath(pts, r, ((k + 0.5) / lanes - 0.5) * inner);
+        ctx.lineDashOffset = -(moving * 0.9 * H) + k * (dash + gap) * 0.37;
+        ctx.stroke();
+      }
+    }
+    ctx.setLineDash([]); ctx.lineDashOffset = 0;
+  }
+
+  function drawStream(v) {
+    const st = streamState(v);
+    if (!st || st.y1 <= st.y0) return;
+    const edge = (y, side) => {
+      const fall = Math.min(1, (y - v.inY) / 0.3);
+      const half = v.inW / 2 * (1 - 0.2 * fall);
+      return (v.inX + side * half) * W + Math.sin(y * 70 + simT * 13 + side) * W * 0.0007 * fall;
+    };
+    ctx.save();
+    ctx.beginPath();
+    const ys = [];
+    for (let y = st.y0; y < st.y1; y += 0.012) ys.push(y);
+    ys.push(st.y1);
+    ctx.moveTo(edge(ys[0], -1), ys[0] * H);
+    for (const y of ys) ctx.lineTo(edge(y, -1), y * H);
+    if (!st.hit) {      // rounded falling head
+      const y = st.y1, l = edge(y, -1), r = edge(y, 1);
+      ctx.quadraticCurveTo((l + r) / 2, y * H + (r - l) * 0.9, r, y * H);
+    }
+    for (let i = ys.length - 1; i >= 0; i--) ctx.lineTo(edge(ys[i], 1), ys[i] * H);
+    ctx.closePath();
+    ctx.fillStyle = WATER; ctx.fill();
+    ctx.clip();
+    const x = (v.inX - v.inW / 2) * W, ww = v.inW * W;
+    const n = Math.max(2, Math.round(ww / 7)), L = 0.05 * H, P = 0.12 * H;
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = Math.max(1, W / 900); ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const sx = x + (i + 0.5) / n * ww;
+      const off = (simT * 1.1 * H * (0.85 + (i % 3) * 0.12) + i * 41) % P;
+      for (let y = v.inY * H - L + off; y < st.y1 * H; y += P) { ctx.moveTo(sx, y); ctx.lineTo(sx, y + L); }
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawWater(v) {
+    const base = baseY(v);
+    if (base >= v.yb - 0.001) return;
+    ctx.save();
+    vessel(v, true); ctx.clip();
+    const xs = i => (v.xl + i / (N - 1) * (v.xr - v.xl)) * W;
+    ctx.beginPath();
+    ctx.moveTo(v.xl * W - 3, H);
+    ctx.lineTo(v.xl * W - 3, (base + v.h[0]) * H);
+    for (let i = 0; i < N; i++) ctx.lineTo(xs(i), (base + v.h[i]) * H);
+    ctx.lineTo(v.xr * W + 3, (base + v.h[N - 1]) * H);
+    ctx.lineTo(v.xr * W + 3, H); ctx.closePath();
+    const g = ctx.createLinearGradient(0, base * H, 0, v.yb * H);
+    g.addColorStop(0, v.top); g.addColorStop(1, v.deep);
+    ctx.fillStyle = g; ctx.fill();
+    ctx.beginPath();
+    for (let i = 0; i < N; i++) ctx[i ? 'lineTo' : 'moveTo'](xs(i), (base + v.h[i]) * H + 1);
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = Math.max(1.2, W / 700); ctx.stroke();
+    ctx.restore();
+  }
+
+  // A soft tint for the time of day: night, dawn, clear, dusk, night.
+  const SKY = [[0, 38, 58, 112, 0.24], [5, 38, 58, 112, 0.24], [7, 255, 168, 104, 0.2], [9.5, 255, 255, 255, 0],
+               [16, 255, 255, 255, 0], [18.5, 240, 118, 96, 0.2], [21, 38, 58, 112, 0.24], [24, 38, 58, 112, 0.24]];
+  function skyTint(hour) {
+    let i = 0;
+    while (i < SKY.length - 2 && hour > SKY[i + 1][0]) i++;
+    const a = SKY[i], b = SKY[i + 1], k = Math.max(0, Math.min(1, (hour - a[0]) / (b[0] - a[0])));
+    const A = a[4] * (1 - k) + b[4] * k;
+    if (A <= 0.001) return null;
+    // Blend colors by their weight, so a clear sky does not wash out the tint beside it.
+    const wa = a[4] * (1 - k), wb = b[4] * k, ws = wa + wb;
+    return `rgba(${Math.round((a[1] * wa + b[1] * wb) / ws)},${Math.round((a[2] * wa + b[2] * wb) / ws)},${Math.round((a[3] * wa + b[3] * wb) / ws)},${A.toFixed(3)})`;
+  }
+
+  function render() {
+    ctx.clearRect(-OX, 0, W + OX * 2, H);
+    const tint = skyTint(dayFrac() * 24);
+    const sky = tint ? `linear-gradient(${tint}, ${tint.replace(/[\d.]+\)$/, '0)')})` : 'none';
+    if (sky !== lastSky) { lastSky = sky; skyEl.style.background = sky; }
+    const tw = 0.009 * W;
+    ctx.lineJoin = 'round';
+
+    // Drain pipes, seen in section (behind the tub and tanks)
+    for (const t of TANKS) {
+      const pts = [[t.drainX * W, TUB.yb * H], [t.drainX * W, PIPE_Y * H], [t.inX * W, PIPE_Y * H], [t.inX * W, PIPE_END * H]];
+      const L = pipeLength(pts), speed = L / PIPE_TRAVEL;
+      drawPipe(pts, 0.011 * W, t.inW * W, tw * 0.5, (dayT - DAY_SECONDS) * speed, (dayT - DRAIN_OPEN) * speed, flowT);
+    }
+
+    // Vessels
+    ctx.strokeStyle = INK; ctx.lineWidth = tw * 2; ctx.lineCap = 'round';
+    for (const v of VESSELS) { vessel(v, false); ctx.stroke(); }
+    ctx.beginPath();
+    ctx.moveTo((TUB.xl - 0.014) * W, TUB.yt * H); ctx.lineTo(TUB.xl * W, TUB.yt * H);
+    ctx.moveTo(TUB.xr * W, TUB.yt * H); ctx.lineTo((TUB.xr + 0.014) * W, TUB.yt * H);
+    ctx.stroke();
+    ctx.fillStyle = GLASS;
+    for (const v of VESSELS) { vessel(v, true); ctx.fill(); }
+
+    for (const v of VESSELS) { drawStream(v); drawWater(v); }
+
+    // Bubbles under the tap
+    ctx.save(); vessel(TUB, true); ctx.clip();
+    ctx.fillStyle = '#fff';
+    const ts = baseY(TUB);
+    for (const b of bubbles) {
+      ctx.globalAlpha = 0.55 * (1 - b.t / b.life);
+      ctx.beginPath(); ctx.arc(b.x * W, Math.min(TUB.yb, ts + 0.004 + b.d) * H, b.r * Math.max(1.4, W / 600), 0, 6.2832); ctx.fill();
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+
+    // Splash drops
+    for (const d of drops) {
+      ctx.fillStyle = d.v === TUB ? WATER : d.v.top;
+      ctx.beginPath(); ctx.arc(d.x * W, d.y * H, d.r * Math.max(1.3, W / 650), 0, 6.2832); ctx.fill();
+    }
+
+    // Drain holes in the tub floor
+    const wet = dayT > 0.5 && fillFrac() > 0.002;
+    for (const t of TANKS) {
+      ctx.fillStyle = wet ? TUB.deep : GLASS;
+      ctx.fillRect((t.drainX - t.inW / 2) * W, TUB.yb * H - 1, t.inW * W, tw + 1);
+    }
+
+    // Tap pipe, seen in section. It is always full; the water in it moves while the tap is open.
+    const yh = (TAP_Y - 0.06) * H;
+    const tap = [[-OX - 0.02 * W, yh], [TAP_X * W, yh], [TAP_X * W, (TAP_Y + 0.008) * H]];
+    drawPipe(tap, 0.034 * W, TAP_W * W, tw * 0.7, 0, 1e6, flowT);
+    if (dayT >= DAY_SECONDS) {       // the closed valve
+      ctx.fillStyle = INK;
+      ctx.fillRect((TAP_X - TAP_W / 2) * W - 1, (TAP_Y + 0.008) * H - tw * 0.7, TAP_W * W + 2, tw * 0.7);
+    }
+  }
+
+  const el = id => document.getElementById(id);
+  const stage = el('page'), dayFill = el('dayFill');
+  const cache = {};
+  function put(id, v) { if (cache[id] !== v) { cache[id] = v; el(id).textContent = v; } }
+  function readout() {
+    const f = dayFrac();
+    put('nIn', String(Math.round(DAY.added * f)));
+    put('nOcean', String(Math.round(DAY.ocean * f)));
+    put('nLand', String(Math.round(DAY.land * f)));
+    put('nAir', String(Math.round(DAY.air * f)));
+    const mins = Math.floor(f * 24 * 6) * 10;
+    put('clock', f >= 1 ? '24:00' : String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0'));
+    const emptying = dayT > DAY_SECONDS + HOLD_SECONDS;
+    put('clockNote', emptying ? 'Next day' : f >= 1 ? 'End of day' : '1 second = 1 hour');
+    dayFill.style.transform = `scaleX(${f.toFixed(4)})`;
+    stage.classList.toggle('done', f >= 1);
+  }
+
+  let running = true, last = performance.now();
+  function tick(now) {
+    const dtMs = now - last; last = now;
+    if (running) { step(Math.min(0.1, dtMs / 1000)); render(); readout(); }
+    requestAnimationFrame(tick);
+  }
+  function setRunning(on) {
+    running = on; last = performance.now();
+    el('pause').textContent = on ? 'Pause' : 'Play';
+  }
+  function restart() {
+    dayT = 0; drops.length = 0; bubbles.length = 0;
+    for (const v of VESSELS) { v.h.fill(0); v.vel.fill(0); }
+  }
+  el('pause').addEventListener('click', () => setRunning(!running));
+  el('again').addEventListener('click', () => { restart(); setRunning(true); });
+  window.addEventListener('resize', () => { if (!running) render(); });
+
+  const dlg = el('dlg');
+  el('about').addEventListener('click', () => dlg.showModal());
+  el('close').addEventListener('click', () => dlg.close());
+
+  const m = location.hash.match(/hour=([\d.]+)/);   // for testing a moment of the day
+  if (m) {
+    const target = +m[1] / 24 * DAY_SECONDS;
+    dayT = Math.max(0, target - 1.5);
+    step(target - dayT); setRunning(false);
+  } else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    dayT = DAY_SECONDS + 3; setRunning(false);
+  }
+  render(); readout();
+  requestAnimationFrame(t => { last = t; tick(t); });
+})();
+</script>
+</body>
+</html>
