@@ -1,16 +1,17 @@
 ---
 layout: null
 title: "One day of CO₂"
-description: An animation of one average day of carbon dioxide. People add 117 million tonnes to the air. The ocean and plants take up 68. 44 million tonnes stay.
-lastmod: 2026-12-27
+description: People emit about 117 million tonnes of CO₂ per day. The ocean and plants take up 68, and 44 stay in the air. Watch one day as a bath tub animation.
+lastmod: 2026-12-28
 ---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One day of CO₂: what goes into the air and what stays</title>
-<meta name="description" content="An animation of one average day of carbon dioxide. People add 117 million tonnes to the air. The ocean and plants take up 68. 44 million tonnes stay.">
+<title>How much CO₂ is emitted per day? One day, animated</title>
+<meta name="description" content="{{ page.description }}">
+<meta name="author" content="Caspar von Wrede">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 <meta property="og:title" content="One day of CO₂">
 <meta property="og:description" content="Each day, 117 million tonnes of CO₂ enter the air. 44 million tonnes stay.">
@@ -21,6 +22,22 @@ lastmod: 2026-12-27
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A tap pours CO₂ into a tub. Each day, people add 117 million tonnes. 32 drain into the ocean, 36 into plants and soil, and 44 stay in the air.">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How much CO₂ is emitted per day? One day, animated",
+  "description": {{ page.description | jsonify }},
+  "image": "{{ site.url }}/co2-in-one-day/preview.png?v=2",
+  "url": "{{ site.url }}{{ page.url }}",
+  "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
+  "datePublished": "2026-12-27",
+  "dateModified": "{{ page.lastmod | date: '%Y-%m-%d' }}",
+  "inLanguage": "en",
+  "author": { "@type": "Person", "name": "Caspar von Wrede", "url": "{{ site.url }}/" },
+  "citation": "https://essd.copernicus.org/preprints/essd-2026-895/"
+}
+</script>
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,14 +59,15 @@ lastmod: 2026-12-27
     background: linear-gradient(var(--sky-top) 0%, var(--sky-low) 72%);
     background-attachment: fixed;
     font-variant-numeric: tabular-nums;
-    display: grid; place-items: center;
     overflow-x: hidden;
   }
+  #screen { min-height: 100vh; display: grid; place-items: center; }
   #sky { position: fixed; inset: 0; pointer-events: none; }
   #page { position: relative; width: calc(var(--u) * 100); height: calc(var(--u) * 56.25); }
   #stage { position: absolute; inset: 0; }
   @media (max-aspect-ratio: 1/1) {
     :root { --u: 1vw; }
+    #screen { min-height: 0; padding-top: 16px; }
     #page { width: 100vw; height: auto; }
     #page .top { position: static; padding: 0 16px; gap: 12px; }
     #stage { position: relative; inset: auto; width: 100vw; height: 75vw; margin-top: -8vw; }
@@ -84,7 +102,7 @@ lastmod: 2026-12-27
     width: 0.55em; height: 0.55em; border-radius: 50%;
     background: #3a302b; display: inline-block;
   }
-  button {
+  button, .btn {
     font: inherit; color: var(--ink);
     background: rgba(255,255,255,0.55);
     border: 1px solid rgba(28,37,48,0.28);
@@ -92,7 +110,8 @@ lastmod: 2026-12-27
     padding: 0.28em 0.9em;
     cursor: pointer;
   }
-  button:hover { background: rgba(255,255,255,0.85); }
+  .btn { text-decoration: none; }
+  button:hover, .btn:hover { background: rgba(255,255,255,0.85); }
   button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
   .air { text-align: right; flex: none; }
@@ -135,35 +154,37 @@ lastmod: 2026-12-27
   }
   a { color: inherit; text-underline-offset: 2px; }
   a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  dialog {
-    font: inherit; color: var(--ink); background: var(--paper);
-    border: 0; border-radius: 10px;
-    width: min(92vw, 640px); max-height: 90vh;
-    padding: 22px 24px;
-    box-shadow: 0 18px 60px rgba(20,30,40,0.35);
-    font-size: 14px; line-height: 1.5;
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  article {
+    position: relative; background: var(--paper);
+    width: min(100% - 24px, 720px); margin: 24px auto 48px; border-radius: 10px;
+    padding: clamp(20px, 5vw, 44px);
+    font-size: 17px; line-height: 1.6;
   }
-  dialog::backdrop { background: rgba(28,37,48,0.45); }
-  dialog h2 { margin: 0 0 10px; font-size: 20px; letter-spacing: -0.01em; }
-  dialog table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; }
-  dialog th, dialog td { text-align: right; padding: 5px 0 5px 12px; border-bottom: 1px solid rgba(28,37,48,0.14); }
-  dialog th:first-child, dialog td:first-child { text-align: left; padding-left: 0; }
-  dialog th { font-weight: 500; color: var(--ink-soft); font-size: 12.5px; }
-  dialog ul { margin: 0 0 14px; padding-left: 18px; }
-  dialog li { margin-bottom: 5px; }
-  dialog .src { color: var(--ink-soft); font-size: 12.5px; }
+  article h2 { margin: 1.7em 0 0.4em; font-size: 23px; line-height: 1.25; letter-spacing: -0.01em; scroll-margin-top: 16px; }
+  article h2:first-child { margin-top: 0; }
+  article p { margin: 0 0 1em; }
+  article table { border-collapse: collapse; width: 100%; margin: 6px 0 18px; font-size: 15px; line-height: 1.4; }
+  article th, article td { text-align: right; padding: 7px 0 7px 12px; border-bottom: 1px solid rgba(28,37,48,0.14); }
+  article th:first-child, article td:first-child { text-align: left; padding-left: 0; }
+  article th { font-weight: 500; color: var(--ink-soft); font-size: 14px; }
+  article ul { margin: 0 0 1em; padding-left: 20px; }
+  article li { margin-bottom: 6px; }
+  article .src { color: var(--ink-soft); font-size: 15px; }
 </style>
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
-<main id="page">
+<main>
+<div id="screen">
+<div id="page">
   <div class="top">
     <div>
       <h1>Each day, 117 million tonnes of CO₂ enter the air. 44 million tonnes stay.</h1>
       <div class="meta">
         <button id="again" type="button">Restart</button>
         <button id="pause" type="button">Pause</button>
-        <button id="about" type="button">Sources and notes</button>
+        <a class="btn" href="#notes">Sources and notes</a>
       </div>
     </div>
     <div class="air">
@@ -200,11 +221,14 @@ lastmod: 2026-12-27
   </div>
   </div>
 
-  <p class="credit">By <a href="/">Caspar von Wrede</a></p>
-</main>
+  <p class="credit">By <a href="/">Caspar von Wrede</a> · <a href="#more">The numbers explained ↓</a></p>
+</div>
+</div>
 
-<dialog id="dlg" aria-labelledby="dlgTitle">
-  <h2 id="dlgTitle">Sources and notes</h2>
+<article>
+  <h2 id="more">How much CO₂ is emitted per day?</h2>
+  <p>People add about <strong>117 million tonnes of CO₂</strong> to the air on an average day. That is about 1,360 tonnes every second, or 42.8 billion tonnes a year.</p>
+  <p>About 105 million tonnes a day come from fossil fuels and cement. The other 12 million come from changes in land use, mostly clearing forest.</p>
   <table>
     <thead><tr><th>Flow of CO₂ in 2025</th><th>Billion tonnes per year</th><th>Million tonnes per day</th></tr></thead>
     <tbody>
@@ -215,18 +239,37 @@ lastmod: 2026-12-27
       <tr><td>Not yet traced</td><td>1.8</td><td>5</td></tr>
     </tbody>
   </table>
+
+  <h2>Where does the CO₂ go?</h2>
+  <p>Think of the air as a bath tub. The tap is what people emit. The two drains are the ocean and the land, which scientists call carbon sinks.</p>
+  <p>In 2025, the ocean took in 27% of the CO₂ and plants and soil took in 31%. About 38% stayed in the air. The rest is not yet traced.</p>
+
+  <h2>How much CO₂ does the ocean absorb?</h2>
+  <p>The ocean absorbs about 32 million tonnes of CO₂ a day, or 11.7 billion tonnes a year. This slows warming, but it also makes seawater more acidic.</p>
+
+  <h2>How much CO₂ do plants absorb?</h2>
+  <p>Plants and soil absorb about 36 million tonnes a day, or 13.2 billion tonnes a year. This is the net amount, after what they release again. It changes a lot from year to year, because heat and drought weaken it.</p>
+
+  <h2>How much CO₂ is in the atmosphere?</h2>
+  <p>The average for 2025 was 425.6 parts per million. In 1750 it was about 278. The level rose by about 2 parts per million in 2025.</p>
+
+  <h2>Why does the level still rise if emissions stop growing?</h2>
+  <p>A tub fills for as long as the tap runs faster than the drains. Steady emissions are a tap that stays open. To stop the rise, people must add no more than the ocean and land take up.</p>
+
+  <h2 id="notes">Sources and notes</h2>
   <ul>
     <li>This is an average day in 2025. Real days vary.</li>
     <li>The same area of water is the same amount of CO₂. The width of each stream matches its flow.</li>
     <li>The tub starts empty to show one day. The air already holds about 3,300 billion tonnes of CO₂.</li>
     <li>The measured flows do not add up exactly. About 5 million tonnes a day are not traced.</li>
-    <li>2025 was a mild year. In 2024, almost twice as much CO₂ stayed in the air.</li>
+    <li>2025 was a mild year. In 2024, an El Niño year, almost twice as much CO₂ stayed in the air. The average for 2016 to 2025 is 48% of emissions.</li>
     <li>The ocean and plant figures are estimates, within about a quarter either way.</li>
     <li>Machines remove about a millionth of what fossil fuels add (<a href="https://globalcarbonbudget.org/the-global-carbon-budget-faqs-2025/" rel="noopener">Global Carbon Project</a>). That is roughly 100 tonnes a day, too little to draw.</li>
   </ul>
   <p class="src">Source: <a href="https://essd.copernicus.org/preprints/essd-2026-895/" rel="noopener">Global Carbon Budget 2026</a>, Earth System Science Data preprint (under review), values for 2025. Converted from tonnes of carbon with a factor of 3.664, and a year of 365 days.</p>
-  <button id="close" type="button">Close</button>
-</dialog>
+  <p class="src">Made by <a href="/">Caspar von Wrede</a>. See my <a href="/projects/">other projects</a>.</p>
+</article>
+</main>
 
 <script>
 (() => {
@@ -564,9 +607,6 @@ lastmod: 2026-12-27
   el('again').addEventListener('click', () => { restart(); setRunning(true); });
   window.addEventListener('resize', () => { if (!running) render(); });
 
-  const dlg = el('dlg');
-  el('about').addEventListener('click', () => dlg.showModal());
-  el('close').addEventListener('click', () => dlg.close());
 
   const m = location.hash.match(/hour=([\d.]+)/);   // for testing a moment of the day
   if (m) {
