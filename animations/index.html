@@ -1,0 +1,57 @@
+---
+layout: default
+title: "Science animations: big ideas on one page"
+description: Free animations that explain science with real numbers. See how big an atom is, and where one day of CO₂ goes. Each one runs in your browser.
+nav: animations
+lastmod: 2026-12-29
+image:
+  path: /animations/science-animations.jpg
+  width: 1200
+  height: 630
+  alt: "Science, animated: a bath tub filling with CO₂, and an apple resting on atoms."
+---
+
+<div class="container container-wide">
+    <h1 class="post-title">Science, animated</h1>
+    <p>Some numbers are too big or too small to picture. Each of these pages takes one of them and shows it as an animation. The figures are real, and every page lists its sources.</p>
+
+    <div class="anim-grid">
+        {% for a in site.data.animations %}
+        <a class="anim-card" href="{{ a.url }}">
+            <img src="{{ a.image }}" width="1200" height="630" alt="{{ a.alt }}">
+            <span class="anim-body">
+                <h2>{{ a.title }}</h2>
+                <span class="anim-text">{{ a.text }}</span>
+                <span class="anim-go" aria-hidden="true">Watch the animation →</span>
+            </span>
+        </a>
+        {% endfor %}
+    </div>
+
+    <p class="mt-5">I'm <a href="/">Caspar von Wrede</a>, a solo developer in Berlin. I also build <a href="/projects/">other projects</a> and write <a href="/blog/">a blog</a>.</p>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Science animations",
+  "itemListElement": [{% for a in site.data.animations %}
+    { "@type": "ListItem", "position": {{ forloop.index }}, "name": {{ a.title | jsonify }}, "url": "{{ site.url }}{{ a.url }}" }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>
+
+<style>
+    .anim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 28px; margin-top: 30px; }
+    .anim-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--bs-border-color); border-radius: 12px; background: var(--bs-body-bg); color: var(--site-text); text-decoration: none; }
+    .anim-card img { width: 100%; height: auto; display: block; transition: transform 0.5s ease; }
+    .anim-card:hover { color: var(--site-text); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16); }
+    .anim-card:hover img { transform: scale(1.035); }
+    .anim-body { position: relative; display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; background: var(--bs-body-bg); }
+    .anim-body h2 { margin: 0 0 8px; font-size: 1.5rem; }
+    .anim-text { margin-bottom: 16px; }
+    .anim-go { margin-top: auto; font-weight: 600; }
+    .anim-card:hover .anim-go { text-decoration: underline; }
+    @media (prefers-reduced-motion: reduce) { .anim-card img { transition: none; } .anim-card:hover img { transform: none; } }
+</style>

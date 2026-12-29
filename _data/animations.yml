@@ -1,0 +1,12 @@
+# One entry per animation page. Newest first. The overview page /animations/ builds itself from this list.
+- title: How big is an atom?
+  url: /how-big-is-an-atom/
+  image: /animations/how-big-is-an-atom.jpg
+  alt: A red apple rests on a sea of blue, white and black atoms, each about half as wide as the apple.
+  text: Imagine an apple as big as the Earth. Dive through its skin and into a cell, until you reach a single atom.
+
+- title: One day of CO₂
+  url: /co2-in-one-day/
+  image: /animations/co2-in-one-day.jpg
+  alt: A tap pours CO₂ into a bath tub. Two drains lead to the ocean and to plants, but the tub still fills.
+  text: Every day, people add 117 million tonnes of CO₂ to the air. See where it goes, and how much stays.

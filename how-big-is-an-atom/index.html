@@ -17,10 +17,10 @@ lastmod: 2026-12-29
 <meta property="og:description" content="Imagine an apple as big as the Earth. Now zoom in until you see a single atom.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<meta property="og:image" content="{{ site.url }}/how-big-is-an-atom/atom-size-apple-earth.jpg">
+<meta property="og:image" content="{{ site.url }}/how-big-is-an-atom/atom-size-apple-earth.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A glossy red apple rests on a sea of blue, white and black atoms. Each atom is about half as wide as the apple.">
+<meta property="og:image:alt" content="Left: an apple as big as the Earth. Right: a normal apple on atoms that are about half as wide. If an apple were as big as the Earth, its atoms would be almost apple-sized.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -28,7 +28,7 @@ lastmod: 2026-12-29
   "@type": "Article",
   "headline": "How big is an atom? Zoom into an Earth-sized apple",
   "description": {{ page.description | jsonify }},
-  "image": "{{ site.url }}/how-big-is-an-atom/atom-size-apple-earth.jpg",
+  "image": "{{ site.url }}/how-big-is-an-atom/atom-size-apple-earth.jpg?v=2",
   "url": "{{ site.url }}{{ page.url }}",
   "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
   "datePublished": "2026-12-28",
@@ -135,7 +135,7 @@ lastmod: 2026-12-29
   <div class="bottom">
     <p id="cap">Imagine an apple as big as the Earth.</p>
     <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the animation">
-    <p class="credit">By <a href="/">Caspar von Wrede</a> · <a href="#more">Atom size explained ↓</a></p>
+    <p class="credit">By <a href="/">Caspar von Wrede</a> · <a href="/animations/">More animations</a> · <a href="#more">Atom size explained ↓</a></p>
   </div>
 </div>
 
@@ -186,7 +186,7 @@ lastmod: 2026-12-29
     <li>Colours, light and spacing are artistic. Real atoms have no colour and no hard surface.</li>
   </ul>
   <p class="src">Sources: R. Feynman, The Feynman Lectures on Physics, Volume I, <a href="https://www.feynmanlectures.caltech.edu/I_01.html" rel="noopener">Chapter 1</a>. Atom radii: A. Bondi, <a href="https://doi.org/10.1021/j100785a001" rel="noopener">van der Waals Volumes and Radii</a>, 1964. Earth image: NASA Blue Marble.</p>
-  <p class="src">Made by <a href="/">Caspar von Wrede</a>. See also <a href="/co2-in-one-day/">One day of CO₂</a> and my <a href="/projects/">other projects</a>.</p>
+  <p class="src">Made by <a href="/">Caspar von Wrede</a>. See also <a href="/co2-in-one-day/">One day of CO₂</a> and <a href="/animations/">all animations</a>.</p>
 </article>
 </main>
 
@@ -197,7 +197,7 @@ lastmod: 2026-12-29
     var c = document.getElementById('c');
     if (!c || document.getElementById('fail')) return;
     c.style.display = 'none';
-    var i = new Image(); i.id = 'fail'; i.src = 'atom-size-apple-earth.jpg'; i.alt = c.getAttribute('aria-label');
+    var i = new Image(); i.id = 'fail'; i.src = 'atom-size-apple-earth.jpg?v=2'; i.alt = c.getAttribute('aria-label');
     c.parentNode.insertBefore(i, c);
   }
   window.addEventListener('error', function (e) { if (e.target && e.target.type === 'module') showStill(); }, true);
