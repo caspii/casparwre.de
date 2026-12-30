@@ -1,0 +1,220 @@
+---
+layout: null
+title: "How many cells are in the human body?"
+description: "The human body has about 30 trillion cells. Every second, 3.8 million die and are replaced. Watch it happen live, and see which cells stay for life."
+lastmod: 2026-12-30
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many cells are in the human body? See them live</title>
+<meta name="description" content="{{ page.description }}">
+<meta name="author" content="Caspar von Wrede">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="How many cells are in your body?">
+<meta property="og:description" content="30 trillion. Every second, 3.8 million die and are replaced. But some stay with you for life.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/how-many-cells-in-the-human-body/cells-in-the-human-body.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A human body made of glowing dots. Gold dots are new cells. Blue dots in the brain are cells that stay for life.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How many cells are in the human body? See them live",
+  "description": {{ page.description | jsonify }},
+  "image": "{{ site.url }}/how-many-cells-in-the-human-body/cells-in-the-human-body.jpg",
+  "url": "{{ site.url }}{{ page.url }}",
+  "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
+  "datePublished": "2026-12-30",
+  "dateModified": "{{ page.lastmod | date: '%Y-%m-%d' }}",
+  "inLanguage": "en",
+  "author": { "@type": "Person", "name": "Caspar von Wrede", "url": "{{ site.url }}/" },
+  "citation": "https://doi.org/10.1038/s41591-020-01182-9"
+}
+</script>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1c2530; --ink-soft: #46525f; --paper: #fbf8f2; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #05070c; }
+  body { font-family: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; overflow-x: hidden; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  #screen { position: relative; height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; color: #fff; background: #000; }
+  #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.8s; }
+  #screen.on #c { opacity: 1; }
+  /* Soft dark bands keep the text readable over the picture. */
+  #screen::before, #screen::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+  #screen::before { top: 0; height: 32%; background: linear-gradient(rgba(3,5,10,0.72), rgba(3,5,10,0.42) 45%, rgba(3,5,10,0)); }
+  #screen::after { bottom: 0; height: 38%; background: linear-gradient(rgba(3,5,10,0), rgba(3,5,10,0.55) 55%, rgba(3,5,10,0.8)); }
+  .top, .bottom, #tags { z-index: 1; }
+  .top {
+    position: absolute; left: 0; right: 0; top: 0; padding: clamp(14px, 2.4vw, 32px) clamp(16px, 2.8vw, 40px) 0;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px 32px;
+  }
+  h1 { margin: 0; font-size: clamp(23px, 2.9vw, 42px); line-height: 1.08; max-width: 12em; text-wrap: balance; font-weight: 700; letter-spacing: -0.025em; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: clamp(12px, 1.1vw, 15px); }
+  button, .btn { font: inherit; color: #fff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.32); border-radius: 999px; padding: 0.3em 0.95em; cursor: pointer; text-decoration: none; }
+  button:hover, .btn:hover { background: rgba(255,255,255,0.26); }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .read { text-align: right; flex: none; }
+  .read .lbl, .read .sub { font-size: clamp(12px, 1.2vw, 17px); font-weight: 500; white-space: nowrap; opacity: 0.86; }
+  .read .num { font-size: clamp(25px, 3.8vw, 58px); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap; }
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px 14px; text-align: center; pointer-events: none; }
+  .bottom > * { pointer-events: auto; }
+  #cap { margin: 0 auto 14px; font-size: clamp(22px, 3vw, 44px); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; max-width: 24em; text-wrap: balance; text-shadow: 0 1px 18px rgba(0,0,0,0.55); }
+  #cap small { display: block; font-size: 0.58em; font-weight: 500; letter-spacing: 0; margin-top: 0.35em; opacity: 0.92; }
+  @media (prefers-reduced-motion: no-preference) { #cap.in { animation: rise 0.55s cubic-bezier(.2,.8,.2,1); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  #time { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 12px; font-size: clamp(17px, 1.9vw, 27px); font-weight: 700; opacity: 0; transition: opacity 0.5s; }
+  #time.on { opacity: 1; }
+  #time #when { width: 5.2em; text-align: right; } #time #new { width: 5.6em; text-align: left; color: #ffc46b; }
+  #time .track { width: min(300px, 32vw); height: 8px; border-radius: 9px; background: #2a78ff; overflow: hidden; }
+  #time i { display: block; height: 100%; background: #ffb347; transform-origin: left; transform: scaleX(0); }
+  #seek { width: min(520px, 86vw); accent-color: #fff; display: block; margin: 0 auto 8px; }
+  .credit { margin: 0; font-size: 13px; opacity: 0.86; }
+  a { color: inherit; text-underline-offset: 2px; }
+  #tags { position: absolute; inset: 0; pointer-events: none; }
+  .tag { position: absolute; left: 0; top: 0; text-align: center; font-weight: 700; font-size: clamp(14px, 1.5vw, 21px); line-height: 1.15; white-space: nowrap; opacity: 0; will-change: transform; }
+  .tag small { display: block; font-weight: 500; font-size: 0.84em; }
+  .tag.pill { background: rgba(6,12,20,0.78); border: 1px solid rgba(255,255,255,0.3); border-radius: 9px; padding: 0.35em 0.7em; font-size: clamp(12px, 1.25vw, 17px); }
+  #lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+  #lines path { stroke: rgba(255,255,255,0.85); stroke-width: 1.5; fill: none; }
+  #lines circle { fill: #fff; stroke: #06101a; stroke-width: 1.5; }
+  #fail { position: absolute; inset: 0; margin: auto; width: min(92%, 900px); height: auto; }
+  @media (max-aspect-ratio: 1/1) {
+    .top { display: block; }
+    .read { text-align: left; margin-top: 12px; }
+    .bottom { padding-bottom: 20px; }
+  }
+  article {
+    position: relative; background: var(--paper); width: min(100% - 24px, 720px); margin: 24px auto 48px;
+    border-radius: 10px; padding: clamp(20px, 5vw, 44px); font-size: 17px; line-height: 1.6;
+  }
+  article h2 { margin: 1.7em 0 0.4em; font-size: 23px; line-height: 1.25; letter-spacing: -0.01em; scroll-margin-top: 16px; }
+  article h2:first-child { margin-top: 0; }
+  article p { margin: 0 0 1em; }
+  article table { border-collapse: collapse; width: 100%; margin: 6px 0 18px; font-size: 15px; line-height: 1.4; }
+  article th, article td { text-align: right; padding: 7px 0 7px 12px; border-bottom: 1px solid rgba(28,37,48,0.14); }
+  article th:first-child, article td:first-child { text-align: left; padding-left: 0; }
+  article th { font-weight: 500; color: var(--ink-soft); font-size: 14px; }
+  article ul { margin: 0 0 1em; padding-left: 20px; }
+  article li { margin-bottom: 6px; }
+  article blockquote { margin: 0 0 1em; padding-left: 16px; border-left: 3px solid #b8322a; }
+  article .src { color: var(--ink-soft); font-size: 15px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<main>
+<div id="screen">
+  <canvas id="c" role="img" aria-label="A human body made of 75,000 glowing dots. Sparks show 3.8 million cells dying each second, and new ones replacing them. Then time speeds up: the dots change from blue to gold as cells are replaced. After ten years only the nerve cells in the brain and the lens of the eye are still blue."></canvas>
+  <div id="tags" aria-hidden="true"></div>
+  <div class="top">
+    <div>
+      <h1>How many cells are in the human body?</h1>
+      <div class="meta">
+        <button id="again" type="button">Restart</button>
+        <button id="pause" type="button">Pause</button>
+        <a class="btn" href="#notes">Sources and notes</a>
+      </div>
+    </div>
+    <div class="read">
+      <div class="lbl">Your cells replaced</div>
+      <div class="num" id="live">0</div>
+      <div class="sub">since you opened this page</div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div id="time" aria-hidden="true"><span id="when"></span><span class="track"><i id="bar"></i></span><span id="new"></span></div>
+    <p id="cap">You are made of 30 trillion cells.</p>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the animation">
+    <p class="credit">By <a href="/">Caspar von Wrede</a> · <a href="/animations/">More animations</a> · <a href="#more">The numbers explained ↓</a></p>
+  </div>
+</div>
+
+<article>
+  <h2 id="more">How many cells are in the human body?</h2>
+  <p>An adult body has about <strong>30 trillion cells</strong>. That is 30,000,000,000,000. The number is an estimate for a person who weighs 70 kilograms. It changes with your size, age and sex.</p>
+  <p>If you counted one cell every second, you would need about 950,000 years.</p>
+
+  <h2>What are most of your cells?</h2>
+  <p>About 84% are red blood cells, or 25 trillion. They are tiny, so there is room for many of them. Muscle and fat cells make up most of your cell weight, but they are only a small part of the number.</p>
+
+  <h2>How many cells die every day?</h2>
+  <p>About <strong>330 billion cells</strong> die and are replaced each day. That is about 1% of all your cells, or 3.8 million every second. Together they weigh about 80 grams.</p>
+  <table>
+    <thead><tr><th>Cells replaced each day</th><th>Share</th></tr></thead>
+    <tbody>
+      <tr><td>Red blood cells</td><td>65%</td></tr>
+      <tr><td>Neutrophils, a type of white blood cell</td><td>18%</td></tr>
+      <tr><td>Lining of the stomach and gut</td><td>12%</td></tr>
+      <tr><td>Other white blood cells</td><td>2.7%</td></tr>
+      <tr><td>Skin</td><td>1.1%</td></tr>
+      <tr><td>All others</td><td>About 1%</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How long do cells live?</h2>
+  <table>
+    <thead><tr><th>Type of cell</th><th>How long it lasts</th></tr></thead>
+    <tbody>
+      <tr><td>Gut lining</td><td>3 to 5 days</td></tr>
+      <tr><td>Red blood cells</td><td>About 4 months</td></tr>
+      <tr><td>Fat cells</td><td>About 10% are replaced each year</td></tr>
+      <tr><td>Heart muscle cells</td><td>1% or less are replaced each year</td></tr>
+      <tr><td>Most nerve cells in the brain</td><td>Your whole life</td></tr>
+      <tr><td>Cells in the lens of the eye</td><td>Your whole life</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Does your body replace itself every 7 years?</h2>
+  <p>No. Your body makes 30 trillion new cells in only about 80 days. But most of those are blood and gut cells, which are replaced again and again. Other cells take many years, and some are never replaced. So there is no moment when all of you is new.</p>
+
+  <h2>Which cells are never replaced?</h2>
+  <p>Most nerve cells in the brain and the cells in the lens of the eye. Together they are about 0.5% of your cells. Researchers measured the age of nerve cells with carbon-14 from nuclear bomb tests. The cells in the outer layer of the brain were as old as the person.</p>
+
+  <h2 id="notes">Sources and notes</h2>
+  <ul>
+    <li>The figure has 75,000 dots. Each dot stands for 400 million cells. The number of dots for each main type of cell matches its real share, as closely as the sources allow.</li>
+    <li>In the spark scene, each spark stands for 1,000 cells. The sparks appear at the real speed, about 3,800 each second.</li>
+    <li>The live counter uses the average of 330 billion cells a day. Your own number will differ.</li>
+    <li>In the time-lapse, each dot changes colour when its cell is first replaced. The speed is well known for blood, gut and fat. For the liver, lungs, vessel lining and other cells, it is a rough assumption.</li>
+    <li>These numbers count only human cells. You also carry about 38 trillion bacteria.</li>
+    <li>The body, its organs and its colours are simplified.</li>
+  </ul>
+  <p class="src">Sources: R. Sender and R. Milo, <a href="https://doi.org/10.1038/s41591-020-01182-9" rel="noopener">The distribution of cellular turnover in the human body</a>, 2021. R. Sender and others, <a href="https://pubmed.ncbi.nlm.nih.gov/27541692/" rel="noopener">Revised estimates for the number of human and bacteria cells in the body</a>, 2016. Fat cells: <a href="https://pubmed.ncbi.nlm.nih.gov/18454136/" rel="noopener">Spalding and others</a>, 2008. Heart: <a href="https://pubmed.ncbi.nlm.nih.gov/19342590/" rel="noopener">Bergmann and others</a>, 2009. Brain: <a href="https://pubmed.ncbi.nlm.nih.gov/16901981/" rel="noopener">Bhardwaj and others</a>, 2006.</p>
+  <p class="src">Made by <a href="/">Caspar von Wrede</a>. See also <a href="/how-big-is-an-atom/">How big is an atom?</a> and <a href="/animations/">all animations</a>.</p>
+</article>
+</main>
+
+<script type="module" src="cells.js?v=1"></script>
+<script>
+  // Older browsers without modules or WebGL get the still image instead.
+  function showStill() {
+    var c = document.getElementById('c');
+    if (!c || document.getElementById('fail')) return;
+    c.style.display = 'none';
+    var i = new Image(); i.id = 'fail'; i.src = 'cells-in-the-human-body.jpg'; i.alt = c.getAttribute('aria-label');
+    c.parentNode.insertBefore(i, c);
+  }
+  window.addEventListener('error', function (e) { if (e.target && e.target.type === 'module') showStill(); }, true);
+</script>
+<!-- Fathom - beautiful, simple website analytics -->
+<script src="https://cdn.usefathom.com/script.js" data-site="FOLZOONQ" defer></script>
+<!-- / Fathom -->
+</body>
+</html>

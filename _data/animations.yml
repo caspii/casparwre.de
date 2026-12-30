@@ -1,4 +1,10 @@
 # One entry per animation page. Newest first. The overview page /animations/ builds itself from this list.
+- title: How many cells are in your body?
+  url: /how-many-cells-in-the-human-body/
+  image: /animations/how-many-cells-in-the-human-body.jpg
+  alt: A human figure made of thousands of gold dots. The dots in the brain are blue.
+  text: You are made of 30 trillion cells, and 3.8 million die every second. Watch them being replaced, and see which ones stay for life.
+
 - title: How big is an atom?
   url: /how-big-is-an-atom/
   image: /animations/how-big-is-an-atom.jpg
