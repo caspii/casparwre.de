@@ -1,0 +1,209 @@
+---
+layout: null
+title: "How big is an atom?"
+description: "How small is an atom? Imagine an apple as big as the Earth. Its atoms would be about apple-sized. Watch a 3D zoom from space down to a single atom."
+lastmod: 2026-12-29
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How big is an atom? Zoom into an Earth-sized apple</title>
+<meta name="description" content="{{ page.description }}">
+<meta name="author" content="Caspar von Wrede">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="How big is an atom?">
+<meta property="og:description" content="Imagine an apple as big as the Earth. Now zoom in until you see a single atom.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/how-big-is-an-atom/atom-size-apple-earth.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Left: an apple as big as the Earth. Right: a normal apple on atoms that are about half as wide. If an apple were as big as the Earth, its atoms would be almost apple-sized.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How big is an atom? Zoom into an Earth-sized apple",
+  "description": {{ page.description | jsonify }},
+  "image": "{{ site.url }}/how-big-is-an-atom/atom-size-apple-earth.jpg?v=2",
+  "url": "{{ site.url }}{{ page.url }}",
+  "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
+  "datePublished": "2026-12-28",
+  "dateModified": "{{ page.lastmod | date: '%Y-%m-%d' }}",
+  "inLanguage": "en",
+  "author": { "@type": "Person", "name": "Caspar von Wrede", "url": "{{ site.url }}/" }
+}
+</script>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1c2530; --ink-soft: #46525f; --paper: #fbf8f2; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #05070c; }
+  body { font-family: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; overflow-x: hidden; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  #screen { position: relative; height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; color: #fff; background: #000; }
+  #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.8s; }
+  #screen.on #c { opacity: 1; }
+  /* Soft dark bands keep the text readable over the picture. */
+  #screen::before, #screen::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+  #screen::before { top: 0; height: 32%; background: linear-gradient(rgba(3,5,10,0.72), rgba(3,5,10,0.42) 45%, rgba(3,5,10,0)); }
+  #screen::after { bottom: 0; height: 38%; background: linear-gradient(rgba(3,5,10,0), rgba(3,5,10,0.55) 55%, rgba(3,5,10,0.8)); }
+  .top, .bottom, #tags { z-index: 1; }
+  .top {
+    position: absolute; left: 0; right: 0; top: 0; padding: clamp(14px, 2.4vw, 32px) clamp(16px, 2.8vw, 40px) 0;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px 32px;
+  }
+  h1 { margin: 0; font-size: clamp(25px, 3.4vw, 50px); line-height: 1.05; font-weight: 700; letter-spacing: -0.025em; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: clamp(12px, 1.1vw, 15px); }
+  button, .btn { font: inherit; color: #fff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.32); border-radius: 999px; padding: 0.3em 0.95em; cursor: pointer; text-decoration: none; }
+  button:hover, .btn:hover { background: rgba(255,255,255,0.26); }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .read { text-align: right; flex: none; }
+  .read .lbl, .read .sub { font-size: clamp(12px, 1.2vw, 17px); font-weight: 500; white-space: nowrap; opacity: 0.86; }
+  .read .num { font-size: clamp(25px, 3.8vw, 58px); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap; }
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px 14px; text-align: center; pointer-events: none; }
+  .bottom > * { pointer-events: auto; }
+  #cap { margin: 0 auto 14px; font-size: clamp(22px, 3vw, 44px); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; max-width: 24em; text-wrap: balance; text-shadow: 0 1px 18px rgba(0,0,0,0.55); }
+  #cap small { display: block; font-size: 0.58em; font-weight: 500; letter-spacing: 0; margin-top: 0.35em; opacity: 0.92; }
+  @media (prefers-reduced-motion: no-preference) { #cap.in { animation: rise 0.55s cubic-bezier(.2,.8,.2,1); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  #seek { width: min(520px, 86vw); accent-color: #fff; display: block; margin: 0 auto 8px; }
+  .credit { margin: 0; font-size: 13px; opacity: 0.86; }
+  a { color: inherit; text-underline-offset: 2px; }
+  #tags { position: absolute; inset: 0; pointer-events: none; }
+  .tag { position: absolute; left: 0; top: 0; text-align: center; font-weight: 700; font-size: clamp(14px, 1.5vw, 21px); line-height: 1.15; white-space: nowrap; opacity: 0; will-change: transform; }
+  .tag small { display: block; font-weight: 500; font-size: 0.84em; }
+  .tag.pill { background: rgba(6,12,20,0.78); border: 1px solid rgba(255,255,255,0.3); border-radius: 9px; padding: 0.35em 0.7em; font-size: clamp(12px, 1.25vw, 17px); }
+  #lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+  #lines path { stroke: rgba(255,255,255,0.85); stroke-width: 1.5; fill: none; }
+  #lines circle { fill: #fff; stroke: #06101a; stroke-width: 1.5; }
+  #fail { position: absolute; inset: 0; margin: auto; width: min(92%, 900px); height: auto; }
+  @media (max-aspect-ratio: 1/1) {
+    .top { display: block; }
+    .read { text-align: left; margin-top: 12px; }
+    .bottom { padding-bottom: 20px; }
+  }
+  article {
+    position: relative; background: var(--paper); width: min(100% - 24px, 720px); margin: 24px auto 48px;
+    border-radius: 10px; padding: clamp(20px, 5vw, 44px); font-size: 17px; line-height: 1.6;
+  }
+  article h2 { margin: 1.7em 0 0.4em; font-size: 23px; line-height: 1.25; letter-spacing: -0.01em; scroll-margin-top: 16px; }
+  article h2:first-child { margin-top: 0; }
+  article p { margin: 0 0 1em; }
+  article table { border-collapse: collapse; width: 100%; margin: 6px 0 18px; font-size: 15px; line-height: 1.4; }
+  article th, article td { text-align: right; padding: 7px 0 7px 12px; border-bottom: 1px solid rgba(28,37,48,0.14); }
+  article th:first-child, article td:first-child { text-align: left; padding-left: 0; }
+  article th { font-weight: 500; color: var(--ink-soft); font-size: 14px; }
+  article ul { margin: 0 0 1em; padding-left: 20px; }
+  article li { margin-bottom: 6px; }
+  article blockquote { margin: 0 0 1em; padding-left: 16px; border-left: 3px solid #b8322a; }
+  article .src { color: var(--ink-soft); font-size: 15px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<main>
+<div id="screen">
+  <canvas id="c" role="img" aria-label="An apple as big as the Earth hangs in space. The view dives into its skin, through a cell, past a mitochondrion and a ribosome, down to the atoms. A normal apple lands on them. The atoms are about half as wide as the apple."></canvas>
+  <div id="tags" aria-hidden="true"></div>
+  <div class="top">
+    <div>
+      <h1>How big is an atom?</h1>
+      <div class="meta">
+        <button id="again" type="button">Restart</button>
+        <button id="pause" type="button">Pause</button>
+        <a class="btn" href="#notes">Sources and notes</a>
+      </div>
+    </div>
+    <div class="read">
+      <div class="lbl">Height of this view</div>
+      <div class="num" id="mag">&nbsp;</div>
+      <div class="sub" id="size">&nbsp;</div>
+    </div>
+  </div>
+  <div class="bottom">
+    <p id="cap">Imagine an apple as big as the Earth.</p>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the animation">
+    <p class="credit">By <a href="/">Caspar von Wrede</a> · <a href="/animations/">More animations</a> · <a href="#more">Atom size explained ↓</a></p>
+  </div>
+</div>
+
+<article>
+  <h2 id="more">How big is an atom?</h2>
+  <p>An atom is about <strong>0.1 to 0.5 nanometres</strong> wide. A nanometre is a millionth of a millimetre. That is far too small to picture, so it helps to make everything bigger.</p>
+  <p>Imagine an apple as big as the Earth. Everything in it is now 160 million times its real size. Its atoms are 4 to 5 centimetres wide, which is about half as wide as a normal apple.</p>
+
+  <h2>Atom size comparison</h2>
+  <p>This table lists what you pass on the way down. The last column shows the size in the giant apple.</p>
+  <table>
+    <thead><tr><th>Object</th><th>Real size</th><th>In an Earth-sized apple</th></tr></thead>
+    <tbody>
+      <tr><td>Apple</td><td>8 cm</td><td>12,742 km, the Earth</td></tr>
+      <tr><td>Skin cell of an apple</td><td>0.05 mm</td><td>8 km, almost Mount Everest</td></tr>
+      <tr><td>Mitochondrion (length)</td><td>0.002 mm</td><td>320 m, the Eiffel Tower</td></tr>
+      <tr><td>Ribosome</td><td>25 nm</td><td>4 m, a car</td></tr>
+      <tr><td>Carbon atom</td><td>0.34 nm</td><td>5.4 cm</td></tr>
+      <tr><td>Oxygen atom</td><td>0.30 nm</td><td>4.8 cm</td></tr>
+      <tr><td>Hydrogen atom</td><td>0.24 nm</td><td>3.8 cm</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How small is an atom compared to a human hair?</h2>
+  <p>A human hair is about 0.08 millimetres wide. About 235,000 carbon atoms side by side would span it.</p>
+
+  <h2>Are the atoms really as big as apples?</h2>
+  <p>Roughly. The physicist Richard Feynman made this comparison in his lectures:</p>
+  <blockquote>If an apple is magnified to the size of the earth, then the atoms in the apple are approximately the size of the original apple.</blockquote>
+  <p>The important word is “approximately”. In the last scene, the atoms and the apple have the same scale, so you can compare them. An atom has no hard edge, so its size depends on how you measure it.</p>
+
+  <h2>How many atoms are in an apple?</h2>
+  <p>About 20 trillion trillion, which is a 2 with 25 zeros. This is an estimate for an apple of 200 grams, counted as if it were all water. A real apple is about 85% water.</p>
+
+  <h2>How big is the nucleus of an atom?</h2>
+  <p>The nucleus is the tiny centre of the atom. It is tens of thousands of times smaller than the atom. Even in an apple as big as the Earth, a carbon nucleus would be under a thousandth of a millimetre wide. You could not see it.</p>
+
+  <h2>Can you see an atom?</h2>
+  <p>Not with your eyes or a normal microscope. An atom is about a thousand times smaller than a wave of visible light. Electron microscopes and scanning tunnelling microscopes can make images of single atoms.</p>
+
+  <h2 id="notes">Sources and notes</h2>
+  <ul>
+    <li>The apple is 8 cm wide. The Earth is 12,742 km wide. That gives a factor of about 159 million.</li>
+    <li>The skin cell, mitochondrion, ribosome and atoms are drawn at their correct size. Their real sizes vary, so these are typical values.</li>
+    <li>A mitochondrion is the part of a cell that releases energy from sugar. A ribosome is the part that builds proteins.</li>
+    <li>Atom widths are twice the van der Waals radius. This is the distance at which atoms that are not bonded touch.</li>
+    <li>Most atoms in the last scene form water. The others are carbon with hydrogen, as a simple stand-in for sugar and wax.</li>
+    <li>Colours, light and spacing are artistic. Real atoms have no colour and no hard surface.</li>
+  </ul>
+  <p class="src">Sources: R. Feynman, The Feynman Lectures on Physics, Volume I, <a href="https://www.feynmanlectures.caltech.edu/I_01.html" rel="noopener">Chapter 1</a>. Atom radii: A. Bondi, <a href="https://doi.org/10.1021/j100785a001" rel="noopener">van der Waals Volumes and Radii</a>, 1964. Earth image: NASA Blue Marble.</p>
+  <p class="src">Made by <a href="/">Caspar von Wrede</a>. See also <a href="/how-many-cells-in-the-human-body/">How many cells are in the human body?</a>, <a href="/co2-in-one-day/">One day of CO₂</a> and <a href="/animations/">all animations</a>.</p>
+</article>
+</main>
+
+<script type="module" src="atom.js?v=2"></script>
+<script>
+  // Older browsers without modules or WebGL get the still image instead.
+  function showStill() {
+    var c = document.getElementById('c');
+    if (!c || document.getElementById('fail')) return;
+    c.style.display = 'none';
+    var i = new Image(); i.id = 'fail'; i.src = 'atom-size-apple-earth.jpg?v=2'; i.alt = c.getAttribute('aria-label');
+    c.parentNode.insertBefore(i, c);
+  }
+  window.addEventListener('error', function (e) { if (e.target && e.target.type === 'module') showStill(); }, true);
+</script>
+<!-- Fathom - beautiful, simple website analytics -->
+<script src="https://cdn.usefathom.com/script.js" data-site="FOLZOONQ" defer></script>
+<!-- / Fathom -->
+</body>
+</html>

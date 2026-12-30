@@ -1,18 +1,30 @@
 ---
-layout: page
-title: Glass Earth Privacy Policy
+layout: policy
+title: "Glass Earth: Privacy Policy"
 permalink: /glass-earth/privacy/
+back_url: /glass-earth/
+back_label: Glass Earth
 ---
 
-Last updated: 14 December 2026
+# Glass Earth — Privacy Policy
+
+Last updated: 30 December 2026
 
 Glass Earth is published by Caspar von Wrede. This policy explains what the app does with your information. The short version: the app does not collect personal data.
 
 ## Location
 
-The app asks for your location so it can show where you stand on the planet. Your location is used only on your phone. It is not sent to us, and it is not stored after you close the app.
+The app asks for your location so it can show where you stand on the planet. Your location is used only on your phone. It is not sent to us. It is not stored after you close the app, unless you choose to keep it as one of your places (see below).
 
 To show the name of your place, the app asks your phone's built-in place-name service. Your phone's maker (Google on Android, Apple on iPhone) runs this service and receives the position for that lookup.
+
+## Your places
+
+You can keep places in the app, for example a holy site, a landmark, a town you search for, or the spot where you stand. The app then shows where each place is.
+
+Your kept places are saved on your phone. The app does not send them to us. If your phone's backup is on, Google or Apple may keep a copy in your own backup and restore it later. Removing a place deletes it from the app. Uninstalling the app deletes the places from your phone, but a backup may still hold a copy.
+
+The town search uses a list of towns stored inside the app. What you type is not sent anywhere.
 
 ## Motion and compass
 
@@ -24,9 +36,18 @@ Apart from that place-name lookup and the usage counts described below, the app 
 
 ## Usage counts
 
-The app sends a few anonymous usage events to Aptabase (aptabase.com), a privacy-first analytics service hosted in the EU. An event says that something happened, for example "the app was opened" or "the user stepped off the planet". Each event also carries the app version, the operating system and its version, and the device's language.
+The app sends a few anonymous usage events to Aptabase (aptabase.com), a privacy-first analytics service hosted in the EU. An event says that something happened, for example "the app was opened", "the user stepped off the planet", "a place was kept" or, in newer versions, "the motion sensor gave no readings". Each event also carries the app version, the operating system and its version, and a language setting.
 
-Events contain no location, no name, no advertising ID and no device identifier. Aptabase does not use cookies and does not store IP addresses. Events from one app session are grouped by a random session number that the app forgets when it closes, so events cannot be linked to you or across sessions.
+The app puts no location, no name, no advertising ID and no device identifier in an event. Events from one app session are grouped by a random session number that the app forgets when it closes.
+
+As with any internet request, Aptabase receives the IP address the event comes from. Aptabase uses it for a moment to work out your country and region, and to make a code that changes every day. It stores the country, the region and the code, but not the IP address. It does not use cookies. Aptabase keeps this data for up to five years. We cannot find or delete the events of one person, because nothing in them says who sent them.
+
+Events about your places follow stricter rules, because a kept place can say something personal about you, such as your religion or where your family lives:
+
+- If you keep a place from the app's own list of suggestions, or press and hold a place name shown in the view, the event names that place (for example "Mecca" or "South Pole"). This tells us which suggestions people use. Because events carry no identifier, we see only totals, not who kept what.
+- If you keep a place you chose yourself, by search or from your current position, the event says only "a custom place". It never contains the name, the position or what you typed.
+
+You can turn usage counts off with the switch at the bottom of the places sheet. The app then sends one last event that says the counts were turned off, and nothing after that.
 
 ## What the app does not do
 
