@@ -14,7 +14,7 @@ Glass Earth is published by Caspar von Wrede. This policy explains what the app 
 
 ## Location
 
-The app asks for your location so it can show where you stand on the planet. Your location is used only on your phone. It is not sent to us. It is not stored after you close the app, unless you choose to keep it as one of your places (see below).
+The app asks for your location so it can show where you stand on the planet. The app uses your location on your phone and does not send it to us. It is not stored after you close the app, unless you choose to keep it as one of your places (see below).
 
 To show the name of your place, the app asks your phone's built-in place-name service. Your phone's maker (Google on Android, Apple on iPhone) runs this service and receives the position for that lookup.
 
