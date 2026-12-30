@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'en' }}">
+  <head>
+    <!-- Standalone on purpose: no analytics, web fonts, CDN files or comments, because the policy names none. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    {% seo %}
+    <style>
+      body { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; font: 1.0625rem/1.6 system-ui, sans-serif; color: #212529; background: #fff; overflow-wrap: break-word; }
+      h1, h2 { line-height: 1.25; }
+      h1 { font-size: 1.75rem; }
+      h2 { margin-top: 2.2rem; font-size: 1.25rem; }
+      a { color: #0b5ed7; }
+      @media (prefers-color-scheme: dark) {
+        body { color: #d7dde5; background: #14171a; }
+        h1, h2 { color: #fff; }
+        a { color: #6ea8fe; }
+      }
+    </style>
+  </head>
+  <body>
+    {% if page.back_url %}<nav><a href="{{ page.back_url }}">← {{ page.back_label }}</a></nav>{% endif %}
+    <main>
+      {{ content }}
+    </main>
+  </body>
+</html>
