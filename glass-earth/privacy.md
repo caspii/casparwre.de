@@ -22,7 +22,7 @@ To show the name of your place, the app asks your phone's built-in place-name se
 
 You can keep places in the app, for example a holy site, a landmark, a town you search for, or the spot where you stand. The app then shows where each place is.
 
-Your kept places are saved on your phone only. They are not sent to us or to anyone else, and they are not synced to other devices. Removing a place, or uninstalling the app, deletes it.
+Your kept places are saved on your phone. The app does not send them to us. If your phone's backup is on, Google or Apple may keep a copy in your own backup and restore it later. Removing a place deletes it from the app. Uninstalling the app deletes the places from your phone, but a backup may still hold a copy.
 
 The town search uses a list of towns stored inside the app. What you type is not sent anywhere.
 
@@ -36,7 +36,7 @@ Apart from that place-name lookup and the usage counts described below, the app 
 
 ## Usage counts
 
-The app sends a few anonymous usage events to Aptabase (aptabase.com), a privacy-first analytics service hosted in the EU. An event says that something happened, for example "the app was opened", "the user stepped off the planet", "a place was kept" or "the motion sensor gave no readings". Each event also carries the app version, the operating system and its version, and the device's language.
+The app sends a few anonymous usage events to Aptabase (aptabase.com), a privacy-first analytics service hosted in the EU. An event says that something happened, for example "the app was opened", "the user stepped off the planet", "a place was kept" or, in newer versions, "the motion sensor gave no readings". Each event also carries the app version, the operating system and its version, and a language setting.
 
 The app puts no location, no name, no advertising ID and no device identifier in an event. Events from one app session are grouped by a random session number that the app forgets when it closes.
 
@@ -44,7 +44,7 @@ As with any internet request, Aptabase receives the IP address the event comes f
 
 Events about your places follow stricter rules, because a kept place can say something personal about you, such as your religion or where your family lives:
 
-- If you keep a place from the app's own list of suggestions, the event names that place (for example "Mecca" or "South Pole"). This tells us which suggestions people use. Because events carry no identifier, we see only totals, not who kept what.
+- If you keep a place from the app's own list of suggestions, or press and hold a place name shown in the view, the event names that place (for example "Mecca" or "South Pole"). This tells us which suggestions people use. Because events carry no identifier, we see only totals, not who kept what.
 - If you keep a place you chose yourself, by search or from your current position, the event says only "a custom place". It never contains the name, the position or what you typed.
 
 You can turn usage counts off with the switch at the bottom of the places sheet. The app then sends one last event that says the counts were turned off, and nothing after that.
