@@ -8,13 +8,13 @@ back_label: Insult-o-Matic
 
 # Insult-o-Matic Privacy Policy
 
-Last updated: 30 December 2026
+Last updated: 31 December 2026
 
 Insult-o-Matic is published by Caspar von Wrede. This policy explains what the app does with your information, on iPhone and on Android. The short version: the names you type stay on your phone unless you share an insult, and the app sends usage statistics and error reports that do not contain them.
 
 ## Names and insults
 
-The app adds the name you type to an insult on your phone. The app never sends the name to me or to the services below. So that you can share an insult as audio, the app saves a recording of it, with the name, in its temporary folder on your phone. The last recording can stay there after you close the app, until you make the next insult or your phone clears the folder.
+The app adds the name you type to an insult on your phone. The app never sends the name to me or to the services below. Each time you make an insult, the app saves a recording of it, with the name, in its temporary folder on your phone. You can share this recording as audio, and on iPhone the app also plays it to speak the insult. The last recording can stay there after you close the app, until you make the next insult or your phone clears the folder. On Android, sharing as audio makes a second copy in the same kind of folder, which can stay there until you share again or your phone clears the folder.
 
 Your phone's own text-to-speech engine reads the insult out loud. When you share an insult, you choose the app it goes to, for example Messages or WhatsApp, and that app's own privacy policy then applies.
 
@@ -30,7 +30,7 @@ The app sends information to three services so I can see which features people u
 - **Firebase Crashlytics** receives crash and error reports: the error, the device model, the operating system and its version, free memory and disk space, and a random installation number.
 - **Aptabase** (aptabase.com), a privacy-first analytics service hosted in the EU, receives the same usage events and speech-error reports with the app version, the operating system and its version, and the device's language. Aptabase does not use cookies, does not store IP addresses and uses no device identifier.
 
-If speech fails, the app sends an error report to all three services. It contains the type of error and the error message, the speech language and voice, the number of installed voices and languages, and the operating system and its version. On Android it also contains the name of the speech engine.
+If speech or its recording fails, even if a second attempt works, the app sends an error report to all three services. It contains the type of error and the error message, the speech language and voice, the number of installed voices and languages, and the operating system and its version. On Android it also contains the name of the speech engine.
 
 None of this includes the names you type, and I do not link any of it to your name. See [Google's privacy policy](https://policies.google.com/privacy) and [Firebase's privacy information](https://firebase.google.com/support/privacy).
 
