@@ -8,7 +8,7 @@ back_label: Insult-o-Matic
 
 # Insult-o-Matic Privacy Policy
 
-Last updated: 31 December 2026
+Last updated: 1 January 2027
 
 Insult-o-Matic is published by Caspar von Wrede. This policy explains what the app does with your information, on iPhone and on Android. The short version: the names you type stay on your phone unless you share an insult, and the app sends usage statistics and error reports that do not contain them.
 
@@ -24,15 +24,18 @@ The app saves a few values on your phone: its position in the list of insults, a
 
 ## Usage statistics and error reports
 
-The app sends information to three services so I can see which features people use and fix bugs:
+The app sends information to two services so I can see which features people use and fix bugs:
 
-- **Google Analytics for Firebase** receives usage events (the app was opened, an insult was generated together with the first 50 characters of the insult text, an insult was shared, the rating prompt was shown) and speech-error reports, described below. Each event carries a random app-installation number, the device model, the operating system and its version, the device's language, and an approximate region that Google derives from the IP address. On iPhone it can also carry the vendor identifier, a number your iPhone gives to all apps from the same developer. On Android it can also carry the advertising ID, which you can delete in your phone's settings.
-- **Firebase Crashlytics** receives crash and error reports: the error, the device model, the operating system and its version, free memory and disk space, and a random installation number.
-- **Aptabase** (aptabase.com), a privacy-first analytics service hosted in the EU, receives the same usage events and speech-error reports with the app version, the operating system and its version, and the device's language. Aptabase does not use cookies, does not store IP addresses and uses no device identifier.
+- **Aptabase** (aptabase.com), a privacy-first analytics service hosted in the EU, receives usage events (the app was opened, an insult was generated together with the first 50 characters of the insult text, an insult was shared, the rating prompt was shown) and speech-error reports, described below. Each event carries the app version, the operating system and its version, the device's language, and a random number for the current session. Aptabase derives the country and region from the IP address, and a code that changes every day and lets it count users. It does not store the IP address, does not use cookies and uses no device identifier.
+- **Firebase Crashlytics**, a Google service, receives crash and error reports: the error, the device model, the operating system and its version, free memory and disk space, and a random installation number. When you open the app, it also receives a short message with the device model, the operating system and app versions, the type of network connection and a random installation number, so that it can show how many sessions are free of crashes.
 
-If speech or its recording fails, even if a second attempt works, the app sends an error report to all three services. It contains the type of error and the error message, the speech language and voice, the number of installed voices and languages, and the operating system and its version. On Android it also contains the name of the speech engine.
+If speech or its recording fails, even if a second attempt works, the app sends an error report to both services. It contains the type of error and the error message, the speech language and voice, the number of installed voices and languages, and the operating system and its version. On Android it also contains the name of the speech engine.
 
-None of this includes the names you type, and I do not link any of it to your name. See [Google's privacy policy](https://policies.google.com/privacy) and [Firebase's privacy information](https://firebase.google.com/support/privacy).
+None of this includes the names you type, and I do not link any of it to your name. The installation numbers belong to this installation of the app, not to your phone, and change when you reinstall it. See [Google's privacy policy](https://policies.google.com/privacy) and [Firebase's privacy information](https://firebase.google.com/support/privacy).
+
+### Older versions
+
+On Android, version 3.1.4 and earlier also send the usage events and speech-error reports to **Google Analytics for Firebase**. Each event carries a random app-installation number, the device model, the operating system and its version, the device's language, an approximate region that Google derives from the IP address, and the advertising ID, which you can delete in your phone's settings. Newer versions do not contain Google Analytics. Update the app to stop this.
 
 ## Font download
 
