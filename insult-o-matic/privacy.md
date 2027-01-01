@@ -35,7 +35,7 @@ None of this includes the names you type, and I do not link any of it to your na
 
 ### Older versions
 
-On Android, version 3.1.4 and earlier also send the usage events and speech-error reports to **Google Analytics for Firebase**. Each event carries a random app-installation number, the device model, the operating system and its version, the device's language, an approximate region that Google derives from the IP address, and the advertising ID, which you can delete in your phone's settings. Newer versions do not contain Google Analytics. Update the app to stop this.
+Version 3.1.4 on iPhone, and version 3.1.4 and earlier on Android, also send the usage events and speech-error reports to **Google Analytics for Firebase**. Each event carries a random app-installation number, the device model, the operating system and its version, the device's language, and an approximate region that Google derives from the IP address. On iPhone it can also carry the vendor identifier, a number your iPhone gives to all apps from the same developer. On Android it can also carry the advertising ID, which you can delete in your phone's settings. Newer versions do not contain Google Analytics. Update the app to stop this.
 
 ## Font download
 
